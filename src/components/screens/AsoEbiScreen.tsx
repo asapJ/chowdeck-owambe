@@ -37,14 +37,14 @@ export const AsoEbiScreen: React.FC<AsoEbiScreenProps> = ({
 
   return (
     <section className="screen-animate" aria-label="Order Official Aso Ebi">
-      <div className="screen-header">
-        <h2 className="screen-title">Order Official Aso Ebi</h2>
+      <div className="page-header">
+        <h1 className="page-title">Order Official Aso Ebi</h1>
         <button type="button" className="skip-link" onClick={onSkipAsoEbi}>
           Skip
         </button>
       </div>
 
-      <p className="screen-subtitle">
+      <p className="page-lead">
         Skip bank-transfer screenshots and rider stress. Pick your fabric and let{' '}
         <strong>Chowdeck Relay</strong> drop it at your doorstep.
       </p>
@@ -78,7 +78,7 @@ export const AsoEbiScreen: React.FC<AsoEbiScreenProps> = ({
       </div>
 
       {hasFabric && (
-        <div className="relay-card">
+        <div className="relay-panel">
           <div className="relay-header">
             <div className="relay-title">
               <BikeIcon size={16} />
@@ -108,30 +108,32 @@ export const AsoEbiScreen: React.FC<AsoEbiScreenProps> = ({
 
           {deliveryMode === 'relay' && (
             <div className="relay-fields">
-              <label className="field-group">
-                <span className="field-label">Lagos Delivery Zone</span>
-                <select
-                  className="select-input"
-                  value={lagosZone}
-                  onChange={(e) => onChangeZone(e.target.value)}
-                >
-                  {LAGOS_ZONES.map((zone) => (
-                    <option key={zone.name} value={zone.name}>
-                      {zone.name} ({formatNaira(zone.fee)})
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <div className="form-row-2">
+                <label className="field-group">
+                  <span className="field-label">Lagos Delivery Zone</span>
+                  <select
+                    className="select-input"
+                    value={lagosZone}
+                    onChange={(e) => onChangeZone(e.target.value)}
+                  >
+                    {LAGOS_ZONES.map((zone) => (
+                      <option key={zone.name} value={zone.name}>
+                        {zone.name} ({formatNaira(zone.fee)})
+                      </option>
+                    ))}
+                  </select>
+                </label>
 
-              <label className="field-group">
-                <span className="field-label">Street Address</span>
-                <input
-                  type="text"
-                  className="text-input"
-                  value={deliveryAddress}
-                  onChange={(e) => onChangeAddress(e.target.value)}
-                />
-              </label>
+                <label className="field-group">
+                  <span className="field-label">Street Address</span>
+                  <input
+                    type="text"
+                    className="text-input"
+                    value={deliveryAddress}
+                    onChange={(e) => onChangeAddress(e.target.value)}
+                  />
+                </label>
+              </div>
 
               <p className="relay-note">
                 <CheckIcon size={13} />
@@ -142,7 +144,7 @@ export const AsoEbiScreen: React.FC<AsoEbiScreenProps> = ({
         </div>
       )}
 
-      <div className="cta-stack">
+      <div className="action-bar mobile-sticky-cta">
         <button type="button" className="btn-primary" onClick={() => onGoToStep(4)}>
           <span>Continue to Gifting</span>
           <span className="free-tag">
@@ -150,7 +152,7 @@ export const AsoEbiScreen: React.FC<AsoEbiScreenProps> = ({
           </span>
         </button>
         <button type="button" className="btn-ghost" onClick={() => onGoToStep(2)}>
-          <ArrowLeftIcon size={13} /> Back to RSVP
+          <ArrowLeftIcon size={14} /> Back to RSVP
         </button>
       </div>
     </section>

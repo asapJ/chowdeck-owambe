@@ -9,21 +9,26 @@ interface StepNavProps {
 
 export const StepNav: React.FC<StepNavProps> = ({ currentStep, onSelectStep }) => {
   return (
-    <nav className="step-nav" aria-label="RSVP Steps">
-      {STEP_ITEMS.map((item) => {
-        const isActive = item.step === currentStep;
-        return (
-          <button
-            key={item.step}
-            type="button"
-            className={`step-tab${isActive ? ' active' : ''}`}
-            aria-current={isActive ? 'step' : undefined}
-            onClick={() => onSelectStep(item.step)}
-          >
-            {item.label}
-          </button>
-        );
-      })}
-    </nav>
+    <div className="step-rail-wrap">
+      <nav className="step-rail-inner" aria-label="RSVP Steps">
+        {STEP_ITEMS.map((item) => {
+          const isActive = item.step === currentStep;
+          const isCompleted = item.step < currentStep;
+          const labelParts = item.label.split('. ');
+          return (
+            <button
+              key={item.step}
+              type="button"
+              className={`step-rail-btn${isActive ? ' active' : ''}${isCompleted ? ' completed' : ''}`}
+              aria-current={isActive ? 'step' : undefined}
+              onClick={() => onSelectStep(item.step)}
+            >
+              <span className="step-num">0{labelParts[0]}</span>
+              <span>{labelParts[1]}</span>
+            </button>
+          );
+        })}
+      </nav>
+    </div>
   );
 };

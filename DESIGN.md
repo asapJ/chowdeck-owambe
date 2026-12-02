@@ -2,34 +2,30 @@
 
 ## Visual Direction
 
-- **Mode:** Operate (mobile-first 5-step guest RSVP, Aso Ebi dispatch, gifting, and verified pass flow)
-- **Framing:** Single-column `460px` centered web app on desktop over a warm stone-ivory backdrop (`#EDE9DF`), full-bleed on mobile (`<= 540px`) without artificial phone-bezel chrome.
+- **Mode:** Operate (5-step guest RSVP, Aso Ebi dispatch, gifting, and verified gate pass)
+- **Layout Architecture:** Full-width sticky Chowdeck Forest header with continuous 5-step progress rail (`01 Invite` → `05 Pass`). Below, a responsive two-column split stage (`1060px` max-width on desktop: open-canvas workspace on the left, sticky live `GuestLedger` pass preview on the right; single-column with sticky bottom CTA bar on mobile `<= 860px`).
 
 ## Palette & Tokens (`src/styles/tokens.css`)
 
 | Role | Token | Value | Usage |
 | --- | --- | --- | --- |
-| Backdrop | `--bg-backdrop` | `#EDE9DF` | Desktop outer stage |
-| Primary Surface | `--bg-surface` | `#FAF7F0` | App canvas & warm ivory ground |
-| Elevated Surface | `--bg-elevated` | `#FFFFFF` | Cards, form inputs, gate pass |
-| Selected Tint | `--bg-tint-green` | `#EEF7F3` | Active schedule, meal, fabric, registry rows |
-| Brand Forest | `--chow-forest` | `#0C513F` | Top bar, invite hero, pass header, headings |
-| Brand Forest Deep | `--chow-forest-deep` | `#083A2D` | Step navigation rail |
-| Primary Action | `--chow-sea-green` | `#048C5D` | Primary CTAs, active borders, prices |
-| Accent Amber | `--chow-amber` | `#FFC519` | Active step tab, `₦0 Free` badge, selection highlight |
-| Owambe Gold | `--chow-gold` | `#B88B28` | Secondary CTA border, invite hero border |
-| Cream Gold | `--chow-cream-gold` | `#FDF3D7` | Chowdeck Relay card, Sunday Recovery Perk card |
-| Primary Ink | `--ink-primary` | `#0E2019` | Body and pass details |
-| Secondary Ink | `--ink-secondary` | `#3E534A` | Descriptions and muted labels (`>= 4.5:1`) |
+| Canvas Ground | `--bg-canvas` | `#F7F6F2` | Architectural warm-paper page ground |
+| Surface | `--bg-surface` | `#FFFFFF` | Interactive cards, inputs, ledger, mobile CTA bar |
+| Selected Tint | `--bg-tint-green` | `#ECF6F1` | Active schedule, meal, fabric, and registry selections |
+| Brand Forest | `--chow-forest` | `#0C513F` | Sticky header, ledger header, headings, primary ink |
+| Brand Forest Deep | `--chow-forest-deep` | `#07392C` | Step progress rail background |
+| Primary Action | `--chow-sea-green` | `#048C5D` | Primary CTAs, completed step underline, prices |
+| Accent Amber | `--chow-amber` | `#FFC519` | Active step indicator, price/free tags, invitation pill |
+| Cream Gold | `--chow-cream-gold` | `#FDF4D8` | Chowdeck Relay dispatch panel & Sunday Recovery Perk |
+| Hairline Border | `--border-hairline` | `#E2E5E0` | `1px` structural dividers |
 
 ## Typography
 
-- **UI Sans:** `Figtree` (`400`, `500`, `600`, `700`, `800`) — crisp legibility for Nigerian Naira (`₦`) prices, form controls, and navigation, with `font-variant-numeric: tabular-nums` on all prices, step labels, and live clock readouts.
-- **Display Serif:** `Spectral` (`500`, `600`, `700`, italic) — reserved for the couple's names, screen titles, and the `Owambe` brand sub-mark.
+- **Display:** `Bricolage Grotesque` (`600`, `700`, `800`) — couple headline, page titles, section headings, and brand wordmark.
+- **UI & Body:** `Onest` (`400`, `500`, `600`, `700`, `800`) — form controls, descriptions, and tabular Naira (`₦`) numerals (`font-variant-numeric: tabular-nums`).
 
 ## Component & Interaction Grammar
 
-- **Semantic Controls:** All interactive rows (schedule options, meal choices, Aso Ebi fabric cards, registry items, segmented toggles) are native `<button>` elements with `role="radio"` / `aria-checked` or `aria-pressed` states and keyboard `:focus-visible` outlines.
-- **Iconography:** Single-weight (`1.9`–`2.5` stroke) inline SVG icon set in `src/components/Icons.tsx` — zero raw emojis in UI controls.
-- **Ticket Pass:** Perforated stub divider (`pass-perforation`) separating the verified Forest header & live WAT clock from the guest details and deterministic `21x21` SVG QR matrix.
-- **Motion:** Subtle `280ms` exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`) screen entrance, disabled under `prefers-reduced-motion: reduce`.
+- **Live Guest Ledger (`src/components/GuestLedger.tsx`):** Persistent right-hand concierge ticket stub with perforated divider and live WAT clock that reflects guest name, seat status, meal, Aso Ebi Relay route, gifting selection, and checkout total in real time.
+- **Accessible Controls:** Native `<button>` elements with `role="radio"`, `aria-checked`, `aria-selected`, and `aria-pressed` states, paired with `:focus-visible` outlines.
+- **Iconography:** Single-weight inline SVG icon set in `src/components/Icons.tsx`.

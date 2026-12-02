@@ -7,7 +7,7 @@ interface TopBarProps {
 
 export const TopBar: React.FC<TopBarProps> = ({ onResetHome }) => {
   return (
-    <header className="top-bar">
+    <div className="header-inner">
       <button
         type="button"
         className="brand-lockup"
@@ -23,6 +23,6 @@ export const TopBar: React.FC<TopBarProps> = ({ onResetHome }) => {
         <PhoneIcon size={12} />
         <span>WhatsApp Web Flow</span>
       </div>
-    </header>
+    </div>
   );
 };

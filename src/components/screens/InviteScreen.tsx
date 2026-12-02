@@ -20,30 +20,41 @@ export const InviteScreen: React.FC<InviteScreenProps> = ({
 }) => {
   return (
     <section className="screen-animate" aria-label="Wedding Invitation">
-      <div className="invite-hero">
-        <span className="invite-badge">Strictly by Invitation</span>
-
-        <div className="monogram-seal" aria-hidden="true">
-          <span>{EVENT_INFO.monogram}</span>
+      <div className="invite-banner">
+        <div className="invite-top-row">
+          <span className="invite-pill">Strictly by Invitation</span>
+          <span className="hashtag-tag">{EVENT_INFO.hashtag}</span>
         </div>
 
-        <p className="families-line">Together with their families</p>
-        <h1 className="couple-names">{EVENT_INFO.couple}</h1>
-        <p className="hashtag-line">{EVENT_INFO.hashtag}</p>
-
-        <div className="event-meta">
-          <div className="meta-row">
-            <CalendarIcon size={16} />
-            <span>{EVENT_INFO.dateLabel}</span>
+        <div className="invite-couple-row">
+          <div className="monogram-badge" aria-hidden="true">
+            {EVENT_INFO.monogram}
           </div>
-          <div className="meta-row">
-            <MapPinIcon size={16} />
-            <span>{EVENT_INFO.venueShort}</span>
+          <div>
+            <p className="families-line">Together with their families</p>
+            <h1 className="couple-headline">{EVENT_INFO.couple}</h1>
           </div>
         </div>
 
-        <div className="colours-strip">
-          <span className="colours-label">Colour of the Day</span>
+        <div className="invite-meta-grid">
+          <div className="meta-cell">
+            <CalendarIcon size={17} />
+            <div>
+              <span className="meta-cell-label">Date</span>
+              <span className="meta-cell-val">{EVENT_INFO.dateLabel}</span>
+            </div>
+          </div>
+          <div className="meta-cell">
+            <MapPinIcon size={17} />
+            <div>
+              <span className="meta-cell-label">Venue</span>
+              <span className="meta-cell-val">{EVENT_INFO.venueShort}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="dress-row">
+          <span className="dress-label">Colour of the Day</span>
           <div className="swatch-group">
             <span className="swatch-chip">
               <span className="swatch-dot" style={{ backgroundColor: '#048C5D' }} />
@@ -66,7 +77,7 @@ export const InviteScreen: React.FC<InviteScreenProps> = ({
           </button>
         </div>
 
-        <div className="schedule-list" role="radiogroup" aria-label="Wedding Schedule">
+        <div className="schedule-grid" role="radiogroup" aria-label="Wedding Schedule">
           {SCHEDULE_ITEMS.map((item) => {
             const active = item.id === scheduleId;
             return (
@@ -86,7 +97,7 @@ export const InviteScreen: React.FC<InviteScreenProps> = ({
         </div>
       </div>
 
-      <div className="cta-stack">
+      <div className="action-bar mobile-sticky-cta">
         <button type="button" className="btn-primary" onClick={() => onGoToStep(2)}>
           <span>RSVP &amp; Get Entry Pass</span>
           <span className="free-tag">₦0 Free</span>

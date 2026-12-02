@@ -10,6 +10,7 @@ import {
 import type { OwambeState, StepId } from './types/owambe';
 import { TopBar } from './components/TopBar';
 import { StepNav } from './components/StepNav';
+import { GuestLedger } from './components/GuestLedger';
 import { Toast } from './components/Toast';
 import { InviteScreen } from './components/screens/InviteScreen';
 import { RsvpScreen } from './components/screens/RsvpScreen';
@@ -134,12 +135,14 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="app-stage">
-      <main className="app-shell" aria-label="Chowdeck Owambe RSVP Experience">
+    <>
+      <header className="site-header">
         <TopBar onResetHome={() => goToStep(1)} />
         <StepNav currentStep={state.currentStep} onSelectStep={goToStep} />
+      </header>
 
-        <div className="screen-container">
+      <main className="workspace-stage" aria-label="Chowdeck Owambe RSVP Workspace">
+        <div className="workspace-main">
           {state.currentStep === 1 && (
             <InviteScreen
               scheduleId={state.scheduleId}
@@ -233,8 +236,6 @@ export const App: React.FC = () => {
             <PassScreen
               guestName={state.guestName}
               guestPhone={state.guestPhone}
-              attending={state.attending}
-              meal={state.meal}
               fabricId={state.fabricId}
               deliveryMode={state.deliveryMode}
               lagosZone={state.lagosZone}
@@ -246,9 +247,25 @@ export const App: React.FC = () => {
           )}
         </div>
 
-        <Toast message={toast.message} visible={toast.visible} />
+        <div className="workspace-rail">
+          <GuestLedger
+            currentStep={state.currentStep}
+            guestName={state.guestName}
+            attending={state.attending}
+            meal={state.meal}
+            fabricId={state.fabricId}
+            deliveryMode={state.deliveryMode}
+            lagosZone={state.lagosZone}
+            giftMode={state.giftMode}
+            cashAmount={state.cashAmount}
+            registryItemId={state.registryItemId}
+            grandTotal={grandTotal}
+          />
+        </div>
       </main>
-    </div>
+
+      <Toast message={toast.message} visible={toast.visible} />
+    </>
   );
 };
 

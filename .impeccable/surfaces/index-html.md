@@ -5,22 +5,22 @@ primary_target: "index.html"
 related_targets: []
 ---
 
-# Chowdeck Owambe — Guest RSVP & Event Flow
+# Chowdeck Owambe — Guest RSVP & Event Flow (UI Rework)
 
 - **Visitor mode:** Operate
-- **Audience:** Nigerian wedding guests opening a WhatsApp invite link on mobile
+- **Audience:** Nigerian wedding guests opening a WhatsApp invite link on mobile or desktop
 - **Job:** Complete RSVP, order official Aso Ebi via Chowdeck Relay, send a cash or Chowstore registry gift, and receive a verified QR gate pass
 
 ## Direction contract
 
-THESIS: A zero-install, thumb-ready Nigerian wedding guest utility that pairs Chowdeck's crisp logistics clarity with celebratory Owambe warmth, refusing fake phone-bezel mockups, decorative L-brackets, and stacked card-itis.
+THESIS: A responsive split-stage concierge & dispatch UI that keeps Chowdeck's Forest/Sea Green/Amber brand identity while replacing the single-column boxed wizard with an open, architectural workspace paired with a live-updating Invitation & Gate Pass ledger.
 
-OWN-WORLD: Grounded in warm ivory paper (`#FAF7F0`), deep Chowdeck Forest (`#0C513F`), Sea Green (`#048C5D`) actions, Amber (`#FFC519`) highlights, and muted Champagne Gold (`#C49A3A`) hairlines; Spectral editorial serif for couple/ceremony display paired with Figtree UI sans and tabular Naira numerals; ticket-stub perforation notches and a live WAT clock on the gate pass.
+OWN-WORLD: Architectural warm-paper ground (`#F7F6F2`), pure white (`#FFFFFF`) interactive rows with crisp `1px` hairlines (`#E2E5E0`), Chowdeck Forest (`#0C513F`) structural anchor, Sea Green (`#048C5D`) primary actions, and Amber (`#FFC519`) progress highlights; Bricolage Grotesque display headings paired with Onest UI body and tabular Naira numerals.
 
-STORY: A guest taps a WhatsApp link, immediately sees Tobi & Ada's verified invitation details and schedule, confirms attendance and meal in under 30 seconds, optionally dispatches Aso Ebi via Chowdeck Relay or sends a Love Bank / Chowstore gift, and walks away with a tamper-evident QR pass and Sunday Recovery Perk.
+STORY: A guest opens the invite, sees Tobi & Ada's event details and live guest ledger immediately, moves through open-canvas RSVP, Aso Ebi Relay, and Gifting steps while watching their pass and checkout summary update in real time, and completes with a verified QR gate pass and Sunday Recovery Perk.
 
-FIRST VIEWPORT: Full-width Forest green top bar with Chowdeck Owambe lockup and WhatsApp Web Flow pill, followed by a 5-step progress rail (`1. Invite` through `5. Pass`), the Tobi & Ada invitation card (monogram, date, Landmark VI venue, Emerald & Champagne Gold swatches), compact schedule selector, and primary `RSVP & Get Entry Pass` CTA.
+FIRST VIEWPORT: Full-width Chowdeck Owambe top bar with continuous 5-step progress rail (`Invite` → `Pass`); below, a two-column stage on desktop (left: Tobi & Ada invitation hero, schedule selector, and primary CTA; right: sticky live Guest Ledger & Pass preview) and a thumb-ready single column with sticky bottom action bar on mobile.
 
-FORM: Responsive single-column mobile-first web app (`480px` max-width centered on desktop without artificial device chrome), candidate 4 of grounded Operate directions, seed:7a34a805d9cac5eb.
+FORM: Responsive two-column split layout (`1060px` max-width on desktop, full-bleed mobile-first column with sticky bottom CTA on mobile), candidate 7 (Lagos Architectural Dispatch), seed:b51ad420cb6fdcdc.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

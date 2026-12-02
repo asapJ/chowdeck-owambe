@@ -2,7 +2,7 @@ import React from 'react';
 import { CASH_AMOUNTS, REGISTRY_ITEMS } from '../../data/eventData';
 import type { GiftMode, StepId } from '../../types/owambe';
 import { formatNaira } from '../../utils/format';
-import { ArrowLeftIcon, CheckIcon } from '../Icons';
+import { ArrowLeftIcon } from '../Icons';
 
 interface GiftingScreenProps {
   giftMode: GiftMode;
@@ -39,8 +39,8 @@ export const GiftingScreen: React.FC<GiftingScreenProps> = ({
 }) => {
   return (
     <section className="screen-animate" aria-label="Bless the Couple">
-      <div className="screen-header">
-        <h2 className="screen-title">Bless the Couple</h2>
+      <div className="page-header">
+        <h1 className="page-title">Bless the Couple</h1>
         <button type="button" className="skip-link" onClick={onSkipGifting}>
           Skip
         </button>
@@ -136,21 +136,13 @@ export const GiftingScreen: React.FC<GiftingScreenProps> = ({
         </div>
       )}
 
-      <div className="summary-bar">
-        <div>
-          <span className="sum-label">Checkout Summary (RSVP Pass is Free)</span>
-          <strong>{formatNaira(grandTotal)}</strong>
-        </div>
-        <span className="instant-pill">Instant Transfer / Card</span>
-      </div>
-
-      <div className="cta-stack">
+      <div className="action-bar mobile-sticky-cta">
         <button type="button" className="btn-primary" onClick={onCompletePass}>
           <span>Confirm &amp; Generate Entry Pass</span>
-          <CheckIcon size={17} />
+          <span className="free-tag">{formatNaira(grandTotal)}</span>
         </button>
         <button type="button" className="btn-ghost" onClick={() => onGoToStep(3)}>
-          <ArrowLeftIcon size={13} /> Back to Aso Ebi
+          <ArrowLeftIcon size={14} /> Back to Aso Ebi
         </button>
       </div>
     </section>
