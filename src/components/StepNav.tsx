@@ -4,10 +4,15 @@ import type { StepId } from '../types/owambe';
 
 interface StepNavProps {
   currentStep: StepId;
+  attending: boolean;
   onSelectStep: (step: StepId) => void;
 }
 
-export const StepNav: React.FC<StepNavProps> = ({ currentStep, onSelectStep }) => {
+export const StepNav: React.FC<StepNavProps> = ({
+  currentStep,
+  attending,
+  onSelectStep,
+}) => {
   return (
     <div className="step-rail-wrap">
       <nav className="step-rail-inner" aria-label="RSVP Steps">
@@ -15,6 +20,8 @@ export const StepNav: React.FC<StepNavProps> = ({ currentStep, onSelectStep }) =
           const isActive = item.step === currentStep;
           const isCompleted = item.step < currentStep;
           const labelParts = item.label.split('. ');
+          const stepLabel =
+            item.step === 5 && !attending ? 'Finish' : labelParts[1];
           return (
             <button
               key={item.step}
@@ -24,7 +31,7 @@ export const StepNav: React.FC<StepNavProps> = ({ currentStep, onSelectStep }) =
               onClick={() => onSelectStep(item.step)}
             >
               <span className="step-num">0{labelParts[0]}</span>
-              <span>{labelParts[1]}</span>
+              <span>{stepLabel}</span>
             </button>
           );
         })}

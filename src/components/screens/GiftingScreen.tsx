@@ -5,6 +5,7 @@ import { formatNaira } from '../../utils/format';
 import { ArrowLeftIcon } from '../Icons';
 
 interface GiftingScreenProps {
+  attending: boolean;
   giftMode: GiftMode;
   cashAmount: number;
   blessingNote: string;
@@ -22,6 +23,7 @@ interface GiftingScreenProps {
 }
 
 export const GiftingScreen: React.FC<GiftingScreenProps> = ({
+  attending,
   giftMode,
   cashAmount,
   blessingNote,
@@ -37,6 +39,13 @@ export const GiftingScreen: React.FC<GiftingScreenProps> = ({
   onCompletePass,
   onGoToStep,
 }) => {
+  const ctaLabel = attending
+    ? grandTotal > 0
+      ? 'Review & Complete Pass'
+      : 'Confirm & Generate Entry Pass'
+    : grandTotal > 0
+      ? 'Review & Send Gift'
+      : 'Confirm & Send Blessings';
   return (
     <section className="screen-animate" aria-label="Bless the Couple">
       <div className="page-header">
@@ -138,7 +147,7 @@ export const GiftingScreen: React.FC<GiftingScreenProps> = ({
 
       <div className="action-bar mobile-sticky-cta">
         <button type="button" className="btn-primary" onClick={onCompletePass}>
-          <span>Confirm &amp; Generate Entry Pass</span>
+          <span>{ctaLabel}</span>
           <span className="free-tag">{formatNaira(grandTotal)}</span>
         </button>
         <button type="button" className="btn-ghost" onClick={() => onGoToStep(3)}>

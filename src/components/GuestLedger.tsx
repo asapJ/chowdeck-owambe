@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ASO_EBI_OPTIONS, EVENT_INFO, REGISTRY_ITEMS } from '../data/eventData';
-import type { DeliveryMode, GiftMode, StepId } from '../types/owambe';
+import type { DeliveryMode, GiftMode } from '../types/owambe';
 import { formatNaira } from '../utils/format';
+import { buildQrCells } from '../utils/qr';
 
 interface GuestLedgerProps {
-  currentStep: StepId;
   guestName: string;
+  guestPhone: string;
   attending: boolean;
   meal: string;
   fabricId: string;
@@ -18,8 +19,8 @@ interface GuestLedgerProps {
 }
 
 export const GuestLedger: React.FC<GuestLedgerProps> = ({
-  currentStep,
   guestName,
+  guestPhone,
   attending,
   meal,
   fabricId,
@@ -62,8 +63,13 @@ export const GuestLedger: React.FC<GuestLedgerProps> = ({
   const displayName = guestName.trim() || 'Tunde Bakare';
   const shortMeal = attending ? meal.split('&')[0].trim() : 'Not Attending';
 
+  const qrCells = useMemo(
+    () => buildQrCells(`${displayName}|${guestPhone}|${relayStatus}`),
+    [displayName, guestPhone, relayStatus]
+  );
+
   return (
-    <aside className="ledger-card" aria-label="Live Guest Pass Ledger">
+    <aside className="ledger-card" aria-label="Verified Guest Pass">
       <div className="ledger-head">
         <div>
           <span className="verified-row">
@@ -76,7 +82,7 @@ export const GuestLedger: React.FC<GuestLedgerProps> = ({
                 display: 'inline-block',
               }}
             />
-            {currentStep === 5 ? 'VERIFIED GUEST PASS' : 'LIVE PASS PREVIEW'}
+            VERIFIED GUEST PASS
           </span>
           <h2 className="ledger-couple">{EVENT_INFO.couple}</h2>
           <p className="ledger-venue">{EVENT_INFO.passVenueLine}</p>
@@ -89,6 +95,34 @@ export const GuestLedger: React.FC<GuestLedgerProps> = ({
 
       <div className="pass-perforation" aria-hidden="true">
         <div className="pass-dashed-line" />
+      </div>
+
+      <div className="qr-frame qr-frame--top">
+        <div className="qr-box">
+          <svg
+            width="156"
+            height="156"
+            viewBox="0 0 21 21"
+            shapeRendering="crispEdges"
+            role="img"
+            aria-label="Gate Entry QR Code"
+          >
+            <rect width="21" height="21" fill="#FFFFFF" />
+            {qrCells.map((cell) => (
+              <rect
+                key={`${cell.x}-${cell.y}`}
+                x={cell.x}
+                y={cell.y}
+                width="1"
+                height="1"
+                fill="#0C513F"
+              />
+            ))}
+          </svg>
+        </div>
+        <span className="qr-caption">
+          Single-use dynamic pass • Screenshots flagged at gate
+        </span>
       </div>
 
       <div className="ledger-rows">

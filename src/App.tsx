@@ -16,6 +16,7 @@ import { InviteScreen } from './components/screens/InviteScreen';
 import { RsvpScreen } from './components/screens/RsvpScreen';
 import { AsoEbiScreen } from './components/screens/AsoEbiScreen';
 import { GiftingScreen } from './components/screens/GiftingScreen';
+import { CheckoutSummaryScreen } from './components/screens/CheckoutSummaryScreen';
 import { PassScreen } from './components/screens/PassScreen';
 
 const INITIAL_STATE: OwambeState = {
@@ -38,6 +39,7 @@ const INITIAL_STATE: OwambeState = {
 
 export const App: React.FC = () => {
   const [state, setState] = useState<OwambeState>(INITIAL_STATE);
+  const [isPaid, setIsPaid] = useState<boolean>(false);
   const [toast, setToast] = useState<{ message: string; visible: boolean }>({
     message: '',
     visible: false,
@@ -88,6 +90,13 @@ export const App: React.FC = () => {
     return asoTotal + giftTotal;
   }, [asoTotal, state.giftMode, state.cashAmount, state.coverFee, state.registryItemId]);
 
+  useEffect(() => {
+    setIsPaid(false);
+  }, [grandTotal]);
+
+  const isStep5Unlocked = state.currentStep === 5 && (grandTotal === 0 || isPaid);
+  const showPassCard = isStep5Unlocked && state.attending;
+
   const handleCantMakeIt = () => {
     setState((prev) => ({
       ...prev,
@@ -130,18 +139,41 @@ export const App: React.FC = () => {
   };
 
   const handleCompletePass = () => {
-    showToast('Confirmed! Entry pass generated.');
+    if (grandTotal === 0) {
+      showToast(
+        state.attending
+          ? 'Confirmed! Entry pass generated.'
+          : 'Blessings sent to Tobi & Ada.'
+      );
+    }
     goToStep(5);
+  };
+
+  const handlePaymentSuccess = () => {
+    setIsPaid(true);
+    showToast(
+      state.attending
+        ? 'Payment confirmed! Your entry pass is ready.'
+        : 'Payment confirmed! Thank you for your blessing.'
+    );
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <>
       <header className="site-header">
         <TopBar onResetHome={() => goToStep(1)} />
-        <StepNav currentStep={state.currentStep} onSelectStep={goToStep} />
+        <StepNav
+          currentStep={state.currentStep}
+          attending={state.attending}
+          onSelectStep={goToStep}
+        />
       </header>
 
-      <main className="workspace-stage" aria-label="Chowdeck Owambe RSVP Workspace">
+      <main
+        className={`workspace-stage${!showPassCard ? ' workspace-stage--single' : ''}`}
+        aria-label="Chowdeck Owambe RSVP Workspace"
+      >
         <div className="workspace-main">
           {state.currentStep === 1 && (
             <InviteScreen
@@ -202,6 +234,7 @@ export const App: React.FC = () => {
 
           {state.currentStep === 4 && (
             <GiftingScreen
+              attending={state.attending}
               giftMode={state.giftMode}
               cashAmount={state.cashAmount}
               blessingNote={state.blessingNote}
@@ -232,36 +265,61 @@ export const App: React.FC = () => {
             />
           )}
 
-          {state.currentStep === 5 && (
-            <PassScreen
-              guestName={state.guestName}
-              guestPhone={state.guestPhone}
+          {state.currentStep === 5 && !isStep5Unlocked && (
+            <CheckoutSummaryScreen
+              attending={state.attending}
               fabricId={state.fabricId}
               deliveryMode={state.deliveryMode}
               lagosZone={state.lagosZone}
+              giftMode={state.giftMode}
+              cashAmount={state.cashAmount}
+              coverFee={state.coverFee}
+              registryItemId={state.registryItemId}
+              grandTotal={grandTotal}
+              onPaymentSuccess={handlePaymentSuccess}
+              onGoToStep={goToStep}
+            />
+          )}
+
+          {isStep5Unlocked && (
+            <PassScreen
+              attending={state.attending}
+              guestName={state.guestName}
+              giftMode={state.giftMode}
+              cashAmount={state.cashAmount}
+              blessingNote={state.blessingNote}
+              registryItemId={state.registryItemId}
+              grandTotal={grandTotal}
               onSendWhatsApp={() =>
-                showToast(`Entry Pass dispatched to WhatsApp (${state.guestPhone})`)
+                showToast(
+                  state.attending
+                    ? `Entry Pass dispatched to WhatsApp (${state.guestPhone})`
+                    : `Gift receipt dispatched to WhatsApp (${state.guestPhone})`
+                )
               }
               onSaveWallet={() => showToast('Pass saved to Mobile Wallet')}
+              onGoToStep={goToStep}
             />
           )}
         </div>
 
-        <div className="workspace-rail">
-          <GuestLedger
-            currentStep={state.currentStep}
-            guestName={state.guestName}
-            attending={state.attending}
-            meal={state.meal}
-            fabricId={state.fabricId}
-            deliveryMode={state.deliveryMode}
-            lagosZone={state.lagosZone}
-            giftMode={state.giftMode}
-            cashAmount={state.cashAmount}
-            registryItemId={state.registryItemId}
-            grandTotal={grandTotal}
-          />
-        </div>
+        {showPassCard && (
+          <div className="workspace-rail">
+            <GuestLedger
+              guestName={state.guestName}
+              guestPhone={state.guestPhone}
+              attending={state.attending}
+              meal={state.meal}
+              fabricId={state.fabricId}
+              deliveryMode={state.deliveryMode}
+              lagosZone={state.lagosZone}
+              giftMode={state.giftMode}
+              cashAmount={state.cashAmount}
+              registryItemId={state.registryItemId}
+              grandTotal={grandTotal}
+            />
+          </div>
+        )}
       </main>
 
       <Toast message={toast.message} visible={toast.visible} />
