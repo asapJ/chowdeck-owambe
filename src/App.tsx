@@ -1,0 +1,255 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ASO_EBI_OPTIONS,
+  DEMO_GUESTS,
+  EVENT_INFO,
+  LAGOS_ZONES,
+  MEAL_OPTIONS,
+  REGISTRY_ITEMS,
+} from './data/eventData';
+import type { OwambeState, StepId } from './types/owambe';
+import { TopBar } from './components/TopBar';
+import { StepNav } from './components/StepNav';
+import { Toast } from './components/Toast';
+import { InviteScreen } from './components/screens/InviteScreen';
+import { RsvpScreen } from './components/screens/RsvpScreen';
+import { AsoEbiScreen } from './components/screens/AsoEbiScreen';
+import { GiftingScreen } from './components/screens/GiftingScreen';
+import { PassScreen } from './components/screens/PassScreen';
+
+const INITIAL_STATE: OwambeState = {
+  currentStep: 1,
+  scheduleId: 'reception',
+  guestName: 'Tunde Bakare',
+  guestPhone: '+234 803 456 7890',
+  attending: true,
+  meal: MEAL_OPTIONS[0],
+  fabricId: 'lace',
+  deliveryMode: 'relay',
+  lagosZone: 'Lekki Phase 1',
+  deliveryAddress: '14 Admiralty Way, Lekki Phase 1',
+  giftMode: 'cash',
+  cashAmount: 50000,
+  blessingNote: 'Wishing you both a lifetime of joy and peace!',
+  coverFee: true,
+  registryItemId: null,
+};
+
+export const App: React.FC = () => {
+  const [state, setState] = useState<OwambeState>(INITIAL_STATE);
+  const [toast, setToast] = useState<{ message: string; visible: boolean }>({
+    message: '',
+    visible: false,
+  });
+  const toastTimerRef = useRef<number | null>(null);
+  const demoIndexRef = useRef<number>(0);
+
+  const showToast = useCallback((message: string) => {
+    setToast({ message, visible: true });
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast((prev) => ({ ...prev, visible: false }));
+    }, 2600);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const goToStep = useCallback((step: StepId) => {
+    setState((prev) => ({ ...prev, currentStep: step }));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const asoTotal = useMemo(() => {
+    const fabric = ASO_EBI_OPTIONS.find((item) => item.id === state.fabricId);
+    if (!fabric || fabric.price === 0) return 0;
+    if (state.deliveryMode !== 'relay') return fabric.price;
+    const zone = LAGOS_ZONES.find((z) => z.name === state.lagosZone);
+    return fabric.price + (zone?.fee ?? 3500);
+  }, [state.fabricId, state.deliveryMode, state.lagosZone]);
+
+  const grandTotal = useMemo(() => {
+    let giftTotal = 0;
+    if (state.giftMode === 'cash' && state.cashAmount > 0) {
+      const fee = state.coverFee ? Math.round(state.cashAmount * 0.02) : 0;
+      giftTotal = state.cashAmount + fee;
+    } else if (state.giftMode === 'chowstore' && state.registryItemId) {
+      const item = REGISTRY_ITEMS.find((r) => r.id === state.registryItemId);
+      giftTotal = item?.price ?? 0;
+    }
+    return asoTotal + giftTotal;
+  }, [asoTotal, state.giftMode, state.cashAmount, state.coverFee, state.registryItemId]);
+
+  const handleCantMakeIt = () => {
+    setState((prev) => ({
+      ...prev,
+      attending: false,
+      fabricId: 'none',
+      currentStep: 4,
+    }));
+    showToast('Switched to Sending Blessings mode');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAutofillDemo = () => {
+    const pick = DEMO_GUESTS[demoIndexRef.current % DEMO_GUESTS.length];
+    demoIndexRef.current += 1;
+    setState((prev) => ({
+      ...prev,
+      guestName: pick.name,
+      guestPhone: pick.phone,
+    }));
+    showToast(`Filled sample guest: ${pick.name}`);
+  };
+
+  const handleSkipAsoEbi = () => {
+    setState((prev) => ({
+      ...prev,
+      fabricId: 'none',
+      currentStep: 4,
+    }));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSkipGifting = () => {
+    setState((prev) => ({
+      ...prev,
+      cashAmount: 0,
+      registryItemId: null,
+      currentStep: 5,
+    }));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCompletePass = () => {
+    showToast('Confirmed! Entry pass generated.');
+    goToStep(5);
+  };
+
+  return (
+    <div className="app-stage">
+      <main className="app-shell" aria-label="Chowdeck Owambe RSVP Experience">
+        <TopBar onResetHome={() => goToStep(1)} />
+        <StepNav currentStep={state.currentStep} onSelectStep={goToStep} />
+
+        <div className="screen-container">
+          {state.currentStep === 1 && (
+            <InviteScreen
+              scheduleId={state.scheduleId}
+              onSelectSchedule={(scheduleId) =>
+                setState((prev) => ({ ...prev, scheduleId }))
+              }
+              onShowVenuePin={() => showToast(EVENT_INFO.venueFull)}
+              onGoToStep={goToStep}
+              onCantMakeIt={handleCantMakeIt}
+            />
+          )}
+
+          {state.currentStep === 2 && (
+            <RsvpScreen
+              guestName={state.guestName}
+              guestPhone={state.guestPhone}
+              attending={state.attending}
+              meal={state.meal}
+              onChangeName={(guestName) =>
+                setState((prev) => ({ ...prev, guestName }))
+              }
+              onChangePhone={(guestPhone) =>
+                setState((prev) => ({ ...prev, guestPhone }))
+              }
+              onChangeAttending={(attending) =>
+                setState((prev) => ({ ...prev, attending }))
+              }
+              onChangeMeal={(meal) => setState((prev) => ({ ...prev, meal }))}
+              onAutofillDemo={handleAutofillDemo}
+              onGoToStep={goToStep}
+            />
+          )}
+
+          {state.currentStep === 3 && (
+            <AsoEbiScreen
+              fabricId={state.fabricId}
+              deliveryMode={state.deliveryMode}
+              lagosZone={state.lagosZone}
+              deliveryAddress={state.deliveryAddress}
+              asoTotal={asoTotal}
+              onSelectFabric={(fabricId) =>
+                setState((prev) => ({ ...prev, fabricId }))
+              }
+              onSkipAsoEbi={handleSkipAsoEbi}
+              onChangeDeliveryMode={(deliveryMode) =>
+                setState((prev) => ({ ...prev, deliveryMode }))
+              }
+              onChangeZone={(lagosZone) =>
+                setState((prev) => ({ ...prev, lagosZone }))
+              }
+              onChangeAddress={(deliveryAddress) =>
+                setState((prev) => ({ ...prev, deliveryAddress }))
+              }
+              onGoToStep={goToStep}
+            />
+          )}
+
+          {state.currentStep === 4 && (
+            <GiftingScreen
+              giftMode={state.giftMode}
+              cashAmount={state.cashAmount}
+              blessingNote={state.blessingNote}
+              coverFee={state.coverFee}
+              registryItemId={state.registryItemId}
+              grandTotal={grandTotal}
+              onChangeGiftMode={(giftMode) =>
+                setState((prev) => ({ ...prev, giftMode }))
+              }
+              onChangeCashAmount={(cashAmount) =>
+                setState((prev) => ({ ...prev, cashAmount }))
+              }
+              onChangeBlessingNote={(blessingNote) =>
+                setState((prev) => ({ ...prev, blessingNote }))
+              }
+              onToggleCoverFee={(coverFee) =>
+                setState((prev) => ({ ...prev, coverFee }))
+              }
+              onToggleRegistryItem={(id) =>
+                setState((prev) => ({
+                  ...prev,
+                  registryItemId: prev.registryItemId === id ? null : id,
+                }))
+              }
+              onSkipGifting={handleSkipGifting}
+              onCompletePass={handleCompletePass}
+              onGoToStep={goToStep}
+            />
+          )}
+
+          {state.currentStep === 5 && (
+            <PassScreen
+              guestName={state.guestName}
+              guestPhone={state.guestPhone}
+              attending={state.attending}
+              meal={state.meal}
+              fabricId={state.fabricId}
+              deliveryMode={state.deliveryMode}
+              lagosZone={state.lagosZone}
+              onSendWhatsApp={() =>
+                showToast(`Entry Pass dispatched to WhatsApp (${state.guestPhone})`)
+              }
+              onSaveWallet={() => showToast('Pass saved to Mobile Wallet')}
+            />
+          )}
+        </div>
+
+        <Toast message={toast.message} visible={toast.visible} />
+      </main>
+    </div>
+  );
+};
+
+export default App;
