@@ -224,48 +224,13 @@ select {
 
   .workspace-stage {
     grid-template-columns: 1fr;
-    padding: 20px 16px 24px;
+    /* Clear the fixed bottom dock (buttons + contact footer). */
+    padding: 20px 16px calc(196px + env(safe-area-inset-bottom, 0px));
     gap: 24px;
   }
 
   .workspace-rail {
     position: static;
-  }
-
-  /* On mobile the CTA bar flows in document order, so the contact line sits
-     directly underneath the buttons instead of being hidden behind them. */
-  .mobile-sticky-cta {
-    position: static;
-    bottom: auto;
-    left: auto;
-    right: auto;
-    width: auto;
-    border-top: none;
-    border-radius: 0;
-    box-shadow: none;
-    padding: 12px 16px;
-    margin-bottom: 0;
-  }
-
-  .footer {
-    padding: 10px 16px;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    margin-top: 0;
-    margin-bottom: 0;
-    border-top: none;
-    max-width: 100%;
-  }
-
-  .footer-inner {
-    max-width: none;
-    width: 100%;
-    padding: 0 16px;
-  }
-
-  .footer-line {
-    justify-content: center;
   }
 }
 
@@ -1403,7 +1368,8 @@ select {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 0;
+    /* Sit directly on top of the fixed contact footer strip. */
+    bottom: calc(var(--mobile-footer-h, 46px) + env(safe-area-inset-bottom, 0px));
     background-color: var(--bg-surface);
     border-top: 1px solid var(--border-hairline);
     padding: 12px 16px;
@@ -1460,6 +1426,57 @@ select {
 .footer-link:hover {
   color: var(--chow-sea-green-hover);
   text-decoration: underline;
+}
+
+/* =========================================================
+   Mobile bottom dock — fixed contact footer under the CTA bar
+   ========================================================= */
+@media (max-width: 860px) {
+  :root {
+    --mobile-footer-h: 46px;
+  }
+
+  .footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 26;
+    height: calc(var(--mobile-footer-h) + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    padding: 0 12px env(safe-area-inset-bottom, 0px);
+    background-color: var(--bg-canvas);
+    border-top: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+  }
+
+  .footer-inner {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    gap: 0;
+  }
+
+  .footer-line {
+    gap: 4px 8px;
+    justify-content: center;
+  }
+
+  /* Put the email on its own line so the dock keeps a stable height. */
+  .footer-link {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  /* Drop the separator that would otherwise trail the first line. */
+  .footer-sep:last-of-type {
+    display: none;
+  }
 }
 
 /* Toast Notification */
