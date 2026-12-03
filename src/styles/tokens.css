@@ -32,6 +32,9 @@
   --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
 
+  /* Layout */
+  --header-h: 62px;
+
   /* Radii & Motion */
   --radius-sm: 8px;
   --radius-md: 12px;
