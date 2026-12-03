@@ -234,6 +234,8 @@ select {
 
   .footer {
     padding: 24px 16px;
+    /* Keep the contact line visible above the fixed bottom CTA bar. */
+    margin-bottom: 96px;
   }
 }
 
