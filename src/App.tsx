@@ -66,23 +66,6 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Keep the footer's height in sync with the full page header.
-  useEffect(() => {
-    const syncHeaderHeight = () => {
-      const header = document.querySelector<HTMLElement>('.site-header');
-      if (header) {
-        document.documentElement.style.setProperty(
-          '--header-total-h',
-          `${header.getBoundingClientRect().height}px`
-        );
-      }
-    };
-    syncHeaderHeight();
-    window.addEventListener('resize', syncHeaderHeight);
-    document.fonts?.ready.then(syncHeaderHeight);
-    return () => window.removeEventListener('resize', syncHeaderHeight);
-  }, []);
-
   const goToStep = useCallback((step: StepId) => {
     setState((prev) => ({ ...prev, currentStep: step }));
     window.scrollTo({ top: 0, behavior: 'smooth' });
