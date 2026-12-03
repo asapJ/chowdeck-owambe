@@ -11,6 +11,7 @@ import type { OwambeState, StepId } from './types/owambe';
 import { TopBar } from './components/TopBar';
 import { StepNav } from './components/StepNav';
 import { GuestLedger } from './components/GuestLedger';
+import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
 import { InviteScreen } from './components/screens/InviteScreen';
 import { RsvpScreen } from './components/screens/RsvpScreen';
@@ -321,6 +322,8 @@ export const App: React.FC = () => {
           </div>
         )}
       </main>
+
+      <Footer />
 
       <Toast message={toast.message} visible={toast.visible} />
     </>
